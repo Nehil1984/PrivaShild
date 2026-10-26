@@ -745,7 +745,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       encrypted: true,
       salt: salt.toString("hex"),
       iv: iv.toString("hex"),
-      authTag: authTag.toString("hex"),
+      authTag,
       ciphertext
     };
   }
@@ -1074,7 +1074,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         for (const item of data.pdca) {
           const oldId = item.id;
           const { id, createdAt, updatedAt, mandantId: _mid, verknuepftesAuditId, ...fields } = item;
-          const mappedAuditId = verknuepftesAuditId ? (auditIdMap.has(Number(verknuepftesAuditId)) ? auditIdMap.get(Number(verknuepftesAuditId)).dbId : verknuepftesAuditId) : null;
+          const mappedAuditId = verknuepftesAuditId ? (auditIdMap.get(Number(verknuepftesAuditId))?.dbId || verknuepftesAuditId) : null;
           const created = await storage.createPdca({
             ...fields,
             verknuepftesAuditId: mappedAuditId,
@@ -1085,7 +1085,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         }
 
         // Update Audits' verknuepftePdcaIds
-        for (const [oldAuditId, info] of auditIdMap.entries()) {
+        for (const [oldAuditId, info] of Array.from(auditIdMap.entries())) {
           try {
             const parsed = typeof info.origPdcaIds === "string" ? JSON.parse(info.origPdcaIds) : info.origPdcaIds;
             if (Array.isArray(parsed)) {
@@ -1133,7 +1133,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
             if (taskKategorie === "pdca") {
               mappedReferenzId = pdcaIdMap.get(Number(referenzId)) || referenzId;
             } else if (taskKategorie === "audit") {
-              mappedReferenzId = auditIdMap.has(Number(referenzId)) ? auditIdMap.get(Number(referenzId)).dbId : referenzId;
+              mappedReferenzId = auditIdMap.get(Number(referenzId))?.dbId || referenzId;
             } else if (taskKategorie === "vvt") {
               mappedReferenzId = vvtIdMap.get(Number(referenzId)) || referenzId;
             }

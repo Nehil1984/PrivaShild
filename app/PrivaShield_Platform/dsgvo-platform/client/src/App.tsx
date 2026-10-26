@@ -47,7 +47,7 @@ import {
   Sun, Moon, Bell, Menu, X, AlertCircle, Clock,
   TrendingUp, CheckCircle2, XCircle, MoreVertical, Settings, Database, HardDrive,
   Printer, Download, ChevronDown, ChevronUp, Copy, Globe, Mail, Bot, ClipboardList, Archive, NotebookPen, RefreshCcw,
-  EyeOff, FileUp, FileDown, ArrowLeftRight
+  EyeOff, FileUp, FileDown, ArrowLeftRight, Scale
 } from "lucide-react";
 
 
@@ -1675,6 +1675,28 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
       betroffenePersonen: lang === "en" ? "Visitors, employees, suppliers" : "Besucher, Beschäftigte, Lieferanten",
       empfaenger: lang === "en" ? "Security service, law enforcement agencies in case of incidents" : "Sicherheitsdienst, Strafverfolgungsbehörden bei Vorfällen",
       tomHinweis: lang === "en" ? "Signage, access only for authorized persons, short retention periods" : "Beschilderung, Zugriff nur für Berechtigte, kurze Speicherfristen",
+      interessenabwaegungJson: JSON.stringify({
+        stufe1: {
+          interessentraeger: "verantwortlicher",
+          kategorie: "Wahrung des Hausrechts & Schutz des Eigentums",
+          beschreibung: "Schutz des Betriebsgeländes, der Sachwerte und Personen vor Einbruch, Vandalismus und Diebstahl sowie Aufklärung von Vorfällen.",
+          rechtmaessig: true
+        },
+        stufe2: {
+          geeignet: true,
+          milderesMittelGeprueft: true,
+          milderesMittelBegruendung: "Personelle Dauerbewachung ist unverhältnismäßig. Kameras erfassen nur gefährdete Zugänge und Außenbereiche (keine Sozialräume). 72h-Löschung stellt mildestes Mittel dar."
+        },
+        stufe3: {
+          grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)", "Art. 17 GRCh (Eigentumsrecht)"],
+          grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Achtung des Privatlebens)"],
+          wesensgehaltGewahrt: true,
+          vernuenftigeErwartung: "erwartbar",
+          schutzmassnahmen: ["Beschilderung gem. Art. 13 DSGVO", "Speicherbegrenzung auf 72 Stunden", "Vier-Augen-Prinzip bei Einsichtnahme", "Widerspruchsrecht nach Art. 21 DSGVO"],
+          urteil: "zulaessig",
+          abwaegungBegruendung: "Eigentumsschutz (Art. 17 GRCh) und Unternehmensschutz (Art. 16 GRCh) überwiegen. Der Wesensgehalt von Art. 7/8 GRCh bleibt durch strikte räumliche und zeitliche Begrenzung (72h) unangetastet."
+        }
+      }),
     },
     ki: {
       bezeichnung: lang === "en" ? "Use of AI Tools" : "Einsatz von KI-Tools im Unternehmen",
@@ -1689,6 +1711,28 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
       betroffenePersonen: lang === "en" ? "Employees, customers, prospects, other data subjects per use case" : "Beschäftigte, Kunden, Interessenten, sonstige betroffene Personen je Use Case",
       empfaenger: lang === "en" ? "AI provider, IT service providers, internal departments" : "KI-Anbieter, IT-Dienstleister, interne Fachbereiche",
       tomHinweis: lang === "en" ? "AI usage policy, provider selection, minimization of personal data" : "Richtlinie für KI-Nutzung, Anbieterauswahl, Minimierung personenbezogener Daten, Transferbewertung",
+      interessenabwaegungJson: JSON.stringify({
+        stufe1: {
+          interessentraeger: "verantwortlicher",
+          kategorie: "Effizienzsteigerung & betriebliche Automatisierung",
+          beschreibung: "Nutzung moderner KI-gestützter Sprach- und Analysewerkzeuge zur Recherche, Textoptimierung und operativen Prozessunterstützung.",
+          rechtmaessig: true
+        },
+        stufe2: {
+          geeignet: true,
+          milderesMittelGeprueft: true,
+          milderesMittelBegruendung: "Manuelle Recherche ist ressourcenintensiv. Einsatz erfolgt restriktiv mit Enterprise-Lizenzen (Zero-Data-Retention, kein Modelltraining) und Verbot sensibler Daten."
+        },
+        stufe3: {
+          grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)", "Art. 15 GRCh (Berufsfreiheit)"],
+          grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Achtung des Privatlebens)"],
+          wesensgehaltGewahrt: true,
+          vernuenftigeErwartung: "bedingt_erwartbar",
+          schutzmassnahmen: ["Betriebliche KI-Richtlinie", "Vertragliches Verbot von Modelltraining (Opt-Out)", "Menschliche Letztentscheidung (Human-in-the-Loop gem. Art. 22 DSGVO)", "Pseudonymisierung vor Eingabe"],
+          urteil: "bedingt_zulaessig",
+          abwaegungBegruendung: "Zulässig bei Einhaltung der KI-Richtlinie und Nutzung verifizierter Enterprise-Lizenzen. Der Wesensgehalt bleibt durch Pseudonymisierung und Human-in-the-Loop gewahrt."
+        }
+      }),
     },
     dsdms_cloud_office: {
       bezeichnung: lang === "en" ? "DSDMS: Cloud Applications & Office Suite" : "DSDMS: Cloud-Anwendungen & Office-Suite",
@@ -1703,6 +1747,28 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
       betroffenePersonen: lang === "en" ? "Employees, customers, suppliers, partners" : "Beschäftigte, Kunden, Lieferanten, Partner",
       empfaenger: lang === "en" ? "IT Administration, cloud service providers (AV)" : "IT-Administration, Cloud-Service-Provider (AV)",
       tomHinweis: lang === "en" ? "Two-factor authentication (2FA), TLS transport encryption, audit logging" : "Zwei-Faktor-Authentifizierung (2FA), TLS-Transportverschlüsselung, Audit-Logging",
+      interessenabwaegungJson: JSON.stringify({
+        stufe1: {
+          interessentraeger: "verantwortlicher",
+          kategorie: "Betriebliche Kommunikation & Kollaboration",
+          beschreibung: "Einsatz cloudbasierter Produktivitäts- und Kommunikationswerkzeuge zur Sicherstellung standortunabhängiger, ausfallsicherer Zusammenarbeit.",
+          rechtmaessig: true
+        },
+        stufe2: {
+          geeignet: true,
+          milderesMittelGeprueft: true,
+          milderesMittelBegruendung: "On-Premises-Infrastruktur bietet nicht die gleiche Resilienz und Kollaborationsfähigkeit. Minimale Protokollierung und Transport-/Ruheverschlüsselung gewählt."
+        },
+        stufe3: {
+          grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)", "Art. 17 GRCh (Eigentumsrecht)"],
+          grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Achtung des Privatlebens)"],
+          wesensgehaltGewahrt: true,
+          vernuenftigeErwartung: "erwartbar",
+          schutzmassnahmen: ["AVV nach Art. 28 DSGVO mit EU-Standardvertragsklauseln (SCC)", "Zwei-Faktor-Authentifizierung (MFA)", "TLS 1.3 Transport- & Ruhedatenverschlüsselung (AES-256)", "Telemetriebeschränkung"],
+          urteil: "zulaessig",
+          abwaegungBegruendung: "Das Interesse an einer modernen Kollaborationsinfrastruktur überwiegt. Durch starke TOMs und EU-Cloud-Regionen bleibt der Wesensgehalt von Art. 7/8 GRCh uneingeschränkt gewahrt."
+        }
+      }),
     },
     dsdms_it_support: {
       bezeichnung: lang === "en" ? "DSDMS: External IT Support" : "DSDMS: IT-Support extern",
@@ -1717,6 +1783,28 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
       betroffenePersonen: lang === "en" ? "Employees, admins" : "Beschäftigte, Admins",
       empfaenger: lang === "en" ? "Technical support provider (AVV)" : "Technischer Support-Dienstleister (AVV)",
       tomHinweis: lang === "en" ? "Encrypted VPN remote access, approval requirement, session logging" : "Verschlüsselte VPN-Fernwartung, Freigabe-Pflicht, detailliertes Session-Logging",
+      interessenabwaegungJson: JSON.stringify({
+        stufe1: {
+          interessentraeger: "verantwortlicher",
+          kategorie: "IT-Sicherheit, Systemstabilität & Entstörung",
+          beschreibung: "Sicherstellung der Hochverfügbarkeit, Datensicherheit und schnellen Fehlerbehebung der IT-Systeme durch qualifizierte externe Supportdienstleister.",
+          rechtmaessig: true
+        },
+        stufe2: {
+          geeignet: true,
+          milderesMittelGeprueft: true,
+          milderesMittelBegruendung: "Interne 24/7-Fachbetreuung ist für KMU nicht leistbar. Fernwartung wird nur anlassbezogen und nach expliziter Sitzungsfreigabe durch den Mitarbeiter aktiviert."
+        },
+        stufe3: {
+          grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)", "Art. 17 GRCh (Schutz von Betriebsgeheimnissen)"],
+          grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Privatsphäre am Arbeitsplatz)"],
+          wesensgehaltGewahrt: true,
+          vernuenftigeErwartung: "erwartbar",
+          schutzmassnahmen: ["AVV nach Art. 28 DSGVO", "Fernwartung nur mit Sitzungsfreigabe durch Benutzer", "Detailliertes Audit-Logging aller Fernwartungssitzungen", "Verschlüsseltes VPN & MFA"],
+          urteil: "zulaessig",
+          abwaegungBegruendung: "IT-Sicherheits- und Störungsbehebungsinteresse überwiegen. Der Wesensgehalt der Betroffenenrechte bleibt durch Anlassbezogenheit, Sitzungsfreigabe und lückenloses Logging gewahrt."
+        }
+      }),
     },
     dsdms_zutritt: {
       bezeichnung: lang === "en" ? "DSDMS: Access Control System" : "DSDMS: Zutrittskontrollsystem",
@@ -1731,6 +1819,28 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
       betroffenePersonen: lang === "en" ? "Employees, service providers, visitors" : "Beschäftigte, Dienstleister, Besucher",
       empfaenger: lang === "en" ? "Security service provider (AVV)" : "Sicherheitsdienstleister (AVV)",
       tomHinweis: lang === "en" ? "Physical and logical access protection of control PC, role concept" : "Physischer und logischer Zugriffsschutz des Steuerungsrechners, Rollenkonzept",
+      interessenabwaegungJson: JSON.stringify({
+        stufe1: {
+          interessentraeger: "verantwortlicher",
+          kategorie: "Objektschutz & Zutrittssicherung sensibler Räume",
+          beschreibung: "Schutz der Gebäude, Serverräume und Archive vor unbefugtem Zutritt, Spionage und Diebstahl zur Wahrung von Vertraulichkeit und Sicherheit.",
+          rechtmaessig: true
+        },
+        stufe2: {
+          geeignet: true,
+          milderesMittelGeprueft: true,
+          milderesMittelBegruendung: "Mechanische Schlüssel bieten keinen Verlustschutz, keine Berechtigungsstufen und keine Kartensperrung. Protokollspeicherung wird auf das Minimum beschränkt."
+        },
+        stufe3: {
+          grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)", "Art. 17 GRCh (Eigentumsrecht)"],
+          grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Achtung des Privatlebens)"],
+          wesensgehaltGewahrt: true,
+          vernuenftigeErwartung: "erwartbar",
+          schutzmassnahmen: ["Automatische Löschung der Protokolle nach 3 Monaten", "Verbot von Leistungs- und Verhaltenskontrollen", "Verschlüsselte RFID-Chips (DESFire EV2)", "Physisch isolierter Steuerungsserver"],
+          urteil: "zulaessig",
+          abwaegungBegruendung: "Objektschutz und ISO 27001 Sicherheitsvorgaben rechtfertigen das System. Durch die 3-monatige Löschfrist und das Verbot von Bewegungsprofilen wird der Wesensgehalt gewahrt."
+        }
+      }),
     },
     dsdms_zeiterfassung: {
       bezeichnung: lang === "en" ? "DSDMS: Time Tracking" : "DSDMS: Zeiterfassung",
@@ -1759,16 +1869,115 @@ const getVvtTemplates = (lang: string): Record<string, any> => {
   };
 };
 
+export interface LiaStufe1 {
+  interessentraeger: "verantwortlicher" | "dritter";
+  kategorie: string;
+  beschreibung: string;
+  rechtmaessig: boolean;
+}
+
+export interface LiaStufe2 {
+  geeignet: boolean;
+  milderesMittelGeprueft: boolean;
+  milderesMittelBegruendung: string;
+}
+
+export interface LiaStufe3 {
+  grundrechteVerantwortlicher: string[];
+  grundrechteBetroffener: string[];
+  wesensgehaltGewahrt: boolean;
+  vernuenftigeErwartung: "erwartbar" | "bedingt_erwartbar" | "unerwartet";
+  schutzmassnahmen: string[];
+  urteil: "zulaessig" | "bedingt_zulaessig" | "unzulaessig";
+  abwaegungBegruendung: string;
+}
+
+export interface LiaData {
+  stufe1: LiaStufe1;
+  stufe2: LiaStufe2;
+  stufe3: LiaStufe3;
+}
+
+export function parseLiaData(raw: any): LiaData {
+  const fallback: LiaData = {
+    stufe1: { interessentraeger: "verantwortlicher", kategorie: "", beschreibung: "", rechtmaessig: true },
+    stufe2: { geeignet: true, milderesMittelGeprueft: true, milderesMittelBegruendung: "" },
+    stufe3: {
+      grundrechteVerantwortlicher: ["Art. 16 GRCh (Unternehmerische Freiheit)"],
+      grundrechteBetroffener: ["Art. 8 GRCh (Schutz personenbezogener Daten)", "Art. 7 GRCh (Achtung des Privatlebens)"],
+      wesensgehaltGewahrt: true,
+      vernuenftigeErwartung: "erwartbar",
+      schutzmassnahmen: ["Transparenz & Vorab-Information (Art. 13/14 DSGVO)", "Widerspruchsrecht nach Art. 21 DSGVO"],
+      urteil: "zulaessig",
+      abwaegungBegruendung: ""
+    }
+  };
+  if (!raw) return fallback;
+  try {
+    const o = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      stufe1: {
+        interessentraeger: o?.stufe1?.interessentraeger || "verantwortlicher",
+        kategorie: o?.stufe1?.kategorie || "",
+        beschreibung: o?.stufe1?.beschreibung || "",
+        rechtmaessig: o?.stufe1?.rechtmaessig ?? true,
+      },
+      stufe2: {
+        geeignet: o?.stufe2?.geeignet ?? true,
+        milderesMittelGeprueft: o?.stufe2?.milderesMittelGeprueft ?? true,
+        milderesMittelBegruendung: o?.stufe2?.milderesMittelBegruendung || "",
+      },
+      stufe3: {
+        grundrechteVerantwortlicher: Array.isArray(o?.stufe3?.grundrechteVerantwortlicher) ? o.stufe3.grundrechteVerantwortlicher : fallback.stufe3.grundrechteVerantwortlicher,
+        grundrechteBetroffener: Array.isArray(o?.stufe3?.grundrechteBetroffener) ? o.stufe3.grundrechteBetroffener : fallback.stufe3.grundrechteBetroffener,
+        wesensgehaltGewahrt: o?.stufe3?.wesensgehaltGewahrt ?? true,
+        vernuenftigeErwartung: o?.stufe3?.vernuenftigeErwartung || "erwartbar",
+        schutzmassnahmen: Array.isArray(o?.stufe3?.schutzmassnahmen) ? o.stufe3.schutzmassnahmen : fallback.stufe3.schutzmassnahmen,
+        urteil: o?.stufe3?.urteil || "zulaessig",
+        abwaegungBegruendung: o?.stufe3?.abwaegungBegruendung || "",
+      }
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function isLiaComplete(raw: any): boolean {
+  if (!raw) return false;
+  try {
+    const d = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return !!(
+      d?.stufe1?.beschreibung?.trim() &&
+      d?.stufe1?.rechtmaessig &&
+      d?.stufe2?.geeignet &&
+      d?.stufe2?.milderesMittelGeprueft &&
+      d?.stufe2?.milderesMittelBegruendung?.trim() &&
+      d?.stufe3?.wesensgehaltGewahrt &&
+      d?.stufe3?.urteil
+    );
+  } catch {
+    return false;
+  }
+}
+
 function VvtForm({ initial, onSave, onCancel }: any) {
   const { t, lang } = useI18n();
   const [selectedTemplate, setSelectedTemplate] = useState("none");
   const { data: toms = [] } = useModuleData("tom");
   const [searchTerm, setSearchTerm] = useState("");
   const [form, setForm] = useState(() => {
-    const base = { bezeichnung: "", zweck: "", rechtsgrundlage: "", verantwortlicher: "", verantwortlicherEmail: "", verantwortlicherTelefon: "", loeschfrist: "", loeschklasse: "", aufbewahrungsgrund: "", status: "aktiv", dsfa: false, drittlandtransfer: false, datenkategorien: "", betroffenePersonen: "", empfaenger: "", tomHinweis: "", risikostufe: "niedrig", risikobegruendung: "", risikoTriggers: "[]", risikopruefungAm: "", verknuepfteTomIds: "[]", ...initial };
+    const base = { bezeichnung: "", zweck: "", rechtsgrundlage: "", verantwortlicher: "", verantwortlicherEmail: "", verantwortlicherTelefon: "", loeschfrist: "", loeschklasse: "", aufbewahrungsgrund: "", status: "aktiv", dsfa: false, drittlandtransfer: false, datenkategorien: "", betroffenePersonen: "", empfaenger: "", tomHinweis: "", risikostufe: "niedrig", risikobegruendung: "", risikoTriggers: "[]", risikopruefungAm: "", verknuepfteTomIds: "[]", interessenabwaegungJson: "", ...initial };
     const assessment = deriveVvtRiskAssessment(base);
     return { ...base, ...assessment, risikoTriggers: JSON.stringify(assessment.risikoTriggers), ...initial };
   });
+  const [liaAccordionOpen, setLiaAccordionOpen] = useState(true);
+  const isLitF = String(form.rechtsgrundlage || "").includes("lit. f") || String(form.rechtsgrundlage || "").includes("berechtigtes");
+  const lia = parseLiaData(form.interessenabwaegungJson);
+  const updateLia = (updater: (prev: LiaData) => LiaData) => {
+    const current = parseLiaData(form.interessenabwaegungJson);
+    const nextLia = updater(current);
+    set("interessenabwaegungJson", JSON.stringify(nextLia));
+  };
   const set = (k: string, v: any) => setForm((p: any) => ({ ...p, [k]: v }));
   const applyTemplate = (value: string) => {
     setSelectedTemplate(value);
@@ -1842,6 +2051,312 @@ function VvtForm({ initial, onSave, onCancel }: any) {
             <SelectContent><SelectItem value="aktiv">{t("active")}</SelectItem><SelectItem value="entwurf">{t("draft")}</SelectItem><SelectItem value="archiviert">{t("archived")}</SelectItem></SelectContent>
           </Select>
         </div>
+
+        {/* ⚖️ 3-Stufen-Interessenabwägung (Art. 6 Abs. 1 lit. f DSGVO & EU-GRCh) */}
+        {(isLitF || !!form.interessenabwaegungJson) && (
+          <div className="col-span-2 rounded-lg border border-primary/30 bg-primary/5 p-3.5 space-y-3 my-1 shadow-sm">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <Scale className="h-4 w-4 text-primary shrink-0" />
+                <div>
+                  <h4 className="text-xs font-bold text-foreground">
+                    {t("liaTitle")}
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    {t("liaSubtitle")}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {isLiaComplete(form.interessenabwaegungJson) ? (
+                  <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                    🟢 {t("liaBadgeTested")} ({lia.stufe3.urteil === "zulaessig" ? "Zulässig" : lia.stufe3.urteil === "bedingt_zulaessig" ? "Bedingt" : "Unzulässig"})
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="text-[10px] bg-amber-500/10 text-amber-600 border-amber-500/30">
+                    🟡 {t("liaBadgePending")}
+                  </Badge>
+                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 px-2 text-xs"
+                  onClick={() => setLiaAccordionOpen(prev => !prev)}
+                >
+                  {liaAccordionOpen ? <ChevronUp className="h-3.5 w-3.5 mr-1" /> : <ChevronDown className="h-3.5 w-3.5 mr-1" />}
+                  {liaAccordionOpen ? t("liaToggleClose") : t("liaToggleOpen")}
+                </Button>
+              </div>
+            </div>
+
+            {liaAccordionOpen && (
+              <div className="space-y-4 pt-2 border-t border-primary/10">
+                {/* STUFE 1 */}
+                <div className="rounded-md border bg-background/90 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+                      <span className="bg-primary/20 text-primary rounded-full px-1.5 py-0.2 text-[10px] font-bold">1</span>
+                      {t("liaStage1Title")}
+                    </span>
+                    <Badge variant="secondary" className="text-[9px]">Zweckprüfung</Badge>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-normal">
+                    {t("liaStage1Desc")}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <div className="space-y-1">
+                      <Label className="text-[11px] font-medium">{t("liaInteressentraeger")}</Label>
+                      <Select
+                        value={lia.stufe1.interessentraeger}
+                        onValueChange={(val: "verantwortlicher" | "dritter") =>
+                          updateLia(p => ({ ...p, stufe1: { ...p.stufe1, interessentraeger: val } }))
+                        }
+                      >
+                        <SelectTrigger className="h-8 text-xs bg-background"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="verantwortlicher">{t("liaInteressentraegerVerantwortlicher")}</SelectItem>
+                          <SelectItem value="dritter">{t("liaInteressentraegerDritter")}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[11px] font-medium">{t("liaInteressenkategorie")}</Label>
+                      <Input
+                        value={lia.stufe1.kategorie}
+                        onChange={e =>
+                          updateLia(p => ({ ...p, stufe1: { ...p.stufe1, kategorie: e.target.value } }))
+                        }
+                        placeholder="z.B. Eigentumsschutz, IT-Betrieb, Störungsbehebung"
+                        className="h-8 text-xs bg-background"
+                      />
+                    </div>
+                    <div className="col-span-1 sm:col-span-2 space-y-1">
+                      <Label className="text-[11px] font-medium">Berechtigtes Interesse im Detail</Label>
+                      <Textarea
+                        value={lia.stufe1.beschreibung}
+                        onChange={e =>
+                          updateLia(p => ({ ...p, stufe1: { ...p.stufe1, beschreibung: e.target.value } }))
+                        }
+                        placeholder="Beschreiben Sie das konkrete rechtmäßige, wirtschaftliche oder ideelle Interesse..."
+                        className="text-xs min-h-14 bg-background"
+                      />
+                    </div>
+                    <div className="col-span-1 sm:col-span-2">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs select-none">
+                        <input
+                          type="checkbox"
+                          checked={lia.stufe1.rechtmaessig}
+                          onChange={e =>
+                            updateLia(p => ({ ...p, stufe1: { ...p.stufe1, rechtmaessig: e.target.checked } }))
+                          }
+                          className="rounded border-gray-300 text-primary"
+                        />
+                        <span className="text-[11px]">{t("liaRechtmaessigkeitBestaetigt")}</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                {/* STUFE 2 */}
+                <div className="rounded-md border bg-background/90 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+                      <span className="bg-primary/20 text-primary rounded-full px-1.5 py-0.2 text-[10px] font-bold">2</span>
+                      {t("liaStage2Title")}
+                    </span>
+                    <Badge variant="secondary" className="text-[9px]">Mildestes Mittel</Badge>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-normal">
+                    {t("liaStage2Desc")}
+                  </p>
+                  <div className="space-y-2 pt-1">
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs select-none">
+                        <input
+                          type="checkbox"
+                          checked={lia.stufe2.geeignet}
+                          onChange={e =>
+                            updateLia(p => ({ ...p, stufe2: { ...p.stufe2, geeignet: e.target.checked } }))
+                          }
+                          className="rounded border-gray-300 text-primary"
+                        />
+                        <span className="text-[11px]">{t("liaErforderlichkeitEignung")}</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer text-xs select-none">
+                        <input
+                          type="checkbox"
+                          checked={lia.stufe2.milderesMittelGeprueft}
+                          onChange={e =>
+                            updateLia(p => ({ ...p, stufe2: { ...p.stufe2, milderesMittelGeprueft: e.target.checked } }))
+                          }
+                          className="rounded border-gray-300 text-primary"
+                        />
+                        <span className="text-[11px]">{t("liaMilderesMittelGeprueft")}</span>
+                      </label>
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[11px] font-medium">{t("liaBegruendungMildestesMittel")}</Label>
+                      <Textarea
+                        value={lia.stufe2.milderesMittelBegruendung}
+                        onChange={e =>
+                          updateLia(p => ({ ...p, stufe2: { ...p.stufe2, milderesMittelBegruendung: e.target.value } }))
+                        }
+                        placeholder="Begründen Sie, warum mildere Mittel (z.B. Anonymisierung, kürzere Fristen, Stichproben) nicht ausreichen..."
+                        className="text-xs min-h-14 bg-background"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* STUFE 3 */}
+                <div className="rounded-md border bg-background/90 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+                      <span className="bg-primary/20 text-primary rounded-full px-1.5 py-0.2 text-[10px] font-bold">3</span>
+                      {t("liaStage3Title")}
+                    </span>
+                    <Badge variant="secondary" className="text-[9px]">EU-GRCh & Art. 52 Abs. 1</Badge>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-normal">
+                    {t("liaStage3Desc")}
+                  </p>
+
+                  <div className="space-y-3 pt-1">
+                    {/* GRCh Rechte Checklisten */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="rounded border p-2.5 bg-muted/20 space-y-1.5">
+                        <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          {t("liaGrchVerantwortlicher")}
+                        </Label>
+                        {[
+                          "Art. 16 GRCh (Unternehmerische Freiheit)",
+                          "Art. 17 GRCh (Eigentumsrecht)",
+                          "Art. 15 GRCh (Berufsfreiheit)",
+                          "Art. 11 GRCh (Informations-/Meinungsfreiheit)"
+                        ].map(right => {
+                          const checked = lia.stufe3.grundrechteVerantwortlicher.includes(right);
+                          return (
+                            <label key={right} className="flex items-center gap-2 cursor-pointer text-[11px] select-none">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => {
+                                  const next = checked
+                                    ? lia.stufe3.grundrechteVerantwortlicher.filter(r => r !== right)
+                                    : [...lia.stufe3.grundrechteVerantwortlicher, right];
+                                  updateLia(p => ({ ...p, stufe3: { ...p.stufe3, grundrechteVerantwortlicher: next } }));
+                                }}
+                                className="rounded border-gray-300 text-primary"
+                              />
+                              <span>{right}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+
+                      <div className="rounded border p-2.5 bg-muted/20 space-y-1.5">
+                        <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          {t("liaGrchBetroffener")}
+                        </Label>
+                        {[
+                          "Art. 8 GRCh (Schutz personenbezogener Daten)",
+                          "Art. 7 GRCh (Achtung des Privatlebens)",
+                          "Art. 24 GRCh (Rechte des Kindes / Jugendschutz)"
+                        ].map(right => {
+                          const checked = lia.stufe3.grundrechteBetroffener.includes(right);
+                          return (
+                            <label key={right} className="flex items-center gap-2 cursor-pointer text-[11px] select-none">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => {
+                                  const next = checked
+                                    ? lia.stufe3.grundrechteBetroffener.filter(r => r !== right)
+                                    : [...lia.stufe3.grundrechteBetroffener, right];
+                                  updateLia(p => ({ ...p, stufe3: { ...p.stufe3, grundrechteBetroffener: next } }));
+                                }}
+                                className="rounded border-gray-300 text-primary"
+                              />
+                              <span>{right}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Wesensgehalt & Vernünftige Erwartung */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      <div className="space-y-1">
+                        <Label className="text-[11px] font-medium">{t("liaErwartungshaltung")}</Label>
+                        <Select
+                          value={lia.stufe3.vernuenftigeErwartung}
+                          onValueChange={(val: "erwartbar" | "bedingt_erwartbar" | "unerwartet") =>
+                            updateLia(p => ({ ...p, stufe3: { ...p.stufe3, vernuenftigeErwartung: val } }))
+                          }
+                        >
+                          <SelectTrigger className="h-8 text-xs bg-background"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="erwartbar">{t("liaErwartungVollErwartbar")}</SelectItem>
+                            <SelectItem value="bedingt_erwartbar">{t("liaErwartungBedingtErwartbar")}</SelectItem>
+                            <SelectItem value="unerwartet">{t("liaErwartungUnerwartet")}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-1">
+                        <Label className="text-[11px] font-medium">{t("liaGesamturteil")}</Label>
+                        <Select
+                          value={lia.stufe3.urteil}
+                          onValueChange={(val: "zulaessig" | "bedingt_zulaessig" | "unzulaessig") =>
+                            updateLia(p => ({ ...p, stufe3: { ...p.stufe3, urteil: val } }))
+                          }
+                        >
+                          <SelectTrigger className="h-8 text-xs bg-background"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="zulaessig">🟢 {t("liaUrteilZulaessig")}</SelectItem>
+                            <SelectItem value="bedingt_zulaessig">🟡 {t("liaUrteilBedingtZulaessig")}</SelectItem>
+                            <SelectItem value="unzulaessig">🔴 {t("liaUrteilUnzulaessig")}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Wesensgehaltsgarantie Checkbox */}
+                    <div className="rounded p-2 bg-emerald-500/5 border border-emerald-500/20">
+                      <label className="flex items-start gap-2 cursor-pointer text-xs select-none">
+                        <input
+                          type="checkbox"
+                          checked={lia.stufe3.wesensgehaltGewahrt}
+                          onChange={e =>
+                            updateLia(p => ({ ...p, stufe3: { ...p.stufe3, wesensgehaltGewahrt: e.target.checked } }))
+                          }
+                          className="rounded border-gray-300 text-primary mt-0.5"
+                        />
+                        <span className="text-[11px] leading-relaxed text-foreground font-medium">
+                          {t("liaWesensgehaltGeprueft")}
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* Abwägungsbegründung */}
+                    <div className="space-y-1">
+                      <Label className="text-[11px] font-medium">{t("liaBegruendungAbwaegung")}</Label>
+                      <Textarea
+                        value={lia.stufe3.abwaegungBegruendung}
+                        onChange={e =>
+                          updateLia(p => ({ ...p, stufe3: { ...p.stufe3, abwaegungBegruendung: e.target.value } }))
+                        }
+                        placeholder="Dokumentieren Sie die juristische Begründung, warum die berechtigten Interessen die Rechte der Betroffenen überwiegen..."
+                        className="text-xs min-h-16 bg-background"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         <div className="space-y-1"><Label className="text-xs">{t("vvtOwner")}</Label><Input value={form.verantwortlicher} onChange={e => set("verantwortlicher", e.target.value)} className="h-8 text-sm" /></div>
         <div className="space-y-1"><Label className="text-xs">{t("vvtOwnerEmail")}</Label><Input type="email" value={form.verantwortlicherEmail || ""} onChange={e => set("verantwortlicherEmail", e.target.value)} className="h-8 text-sm" /></div>
         <div className="space-y-1"><Label className="text-xs">{t("vvtOwnerPhone")}</Label><Input value={form.verantwortlicherTelefon || ""} onChange={e => set("verantwortlicherTelefon", e.target.value)} className="h-8 text-sm" /></div>
@@ -2054,18 +2569,18 @@ function VvtPage() {
   const [delId, setDelId] = useState<number | null>(null);
   const { toast } = useToast();
 
-  const [quickFilter, setQuickFilterState] = useState<"all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed">("all");
+  const [quickFilter, setQuickFilterState] = useState<"all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed" | "missing-lia">("all");
   const [vvtSort, setVvtSortState] = useState<"name-asc" | "name-desc" | "status" | "drittland">("name-asc");
 
   useEffect(() => {
     const route = new URL(location, "https://privashield.local");
     const rawQuickFilter = route.searchParams.get("filter");
     const rawSort = route.searchParams.get("sort");
-    setQuickFilterState(rawQuickFilter === "missing-dsfa" || rawQuickFilter === "drittland" || rawQuickFilter === "missing-loesch" || rawQuickFilter === "copilot" || rawQuickFilter === "copilot-missing-dsfa-flag" || rawQuickFilter === "high-risk" || rawQuickFilter === "review-needed" ? rawQuickFilter : "all");
+    setQuickFilterState(rawQuickFilter === "missing-dsfa" || rawQuickFilter === "drittland" || rawQuickFilter === "missing-loesch" || rawQuickFilter === "copilot" || rawQuickFilter === "copilot-missing-dsfa-flag" || rawQuickFilter === "high-risk" || rawQuickFilter === "review-needed" || rawQuickFilter === "missing-lia" ? rawQuickFilter : "all");
     setVvtSortState(rawSort === "name-desc" || rawSort === "status" || rawSort === "drittland" ? rawSort : "name-asc");
   }, [location]);
 
-  const updateVvtRouteState = (nextFilter: "all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed", nextSort: "name-asc" | "name-desc" | "status" | "drittland") => {
+  const updateVvtRouteState = (nextFilter: "all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed" | "missing-lia", nextSort: "name-asc" | "name-desc" | "status" | "drittland") => {
     const next = new URL(location, "https://privashield.local");
     if (nextFilter === "all") next.searchParams.delete("filter");
     else next.searchParams.set("filter", nextFilter);
@@ -2074,7 +2589,7 @@ function VvtPage() {
     setLocation(`${next.pathname}${next.search}`);
   };
 
-  const setQuickFilter = (value: "all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed") => {
+  const setQuickFilter = (value: "all" | "missing-dsfa" | "drittland" | "missing-loesch" | "copilot" | "copilot-missing-dsfa-flag" | "high-risk" | "review-needed" | "missing-lia") => {
     setQuickFilterState(value);
     updateVvtRouteState(value, vvtSort);
   };
@@ -2088,6 +2603,8 @@ function VvtPage() {
     p.then(() => { setModal(null); toast({ title: "Gespeichert" }); }).catch((e:any) => toast({ title: "Fehler", description: e?.message || "Speichern fehlgeschlagen", variant: "destructive" }));
   };
 
+  const isArt61f = (item: any) => String(item?.rechtsgrundlage || "").includes("lit. f") || String(item?.rechtsgrundlage || "").includes("berechtigtes");
+  const vvtMitFehlenderLia = data.filter((item: any) => isArt61f(item) && !isLiaComplete(item?.interessenabwaegungJson));
   const vvtMitFehlenderDsfa = data.filter((item: any) => item.dsfa && !dsfa.some((entry: any) => entry.vvtId === item.id));
   const vvtMitDrittlandtransfer = data.filter((item: any) => !!item.drittlandtransfer);
   const vvtMitHohemRisiko = data.filter((item: any) => String(item?.risikostufe || "").toLowerCase() === "hoch");
@@ -2103,6 +2620,7 @@ function VvtPage() {
     if (quickFilter === "review-needed") return vvtMitReviewBedarf.some((entry: any) => entry.id === item.id);
     if (quickFilter === "copilot") return copilotVvtItems.some((entry: any) => entry.id === item.id);
     if (quickFilter === "copilot-missing-dsfa-flag") return copilotVvtOhneDsfaFlagItems.some((entry: any) => entry.id === item.id);
+    if (quickFilter === "missing-lia") return vvtMitFehlenderLia.some((entry: any) => entry.id === item.id);
     return true;
   }).slice().sort((a: any, b: any) => {
     if (vvtSort === "name-desc") return String(b.bezeichnung || "").localeCompare(String(a.bezeichnung || ""), "de");
@@ -2261,10 +2779,11 @@ function VvtPage() {
               <CardDescription>Schneller Blick auf typische Lücken in Verarbeitungstätigkeiten</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
-              {vvtMitFehlenderDsfa.length === 0 && vvtMitDrittlandtransfer.length === 0 && vvtMitHohemRisiko.length === 0 && vvtMitReviewBedarf.length === 0 && vvtOhneLoeschbezug.length === 0 ? (
+              {vvtMitFehlenderDsfa.length === 0 && vvtMitDrittlandtransfer.length === 0 && vvtMitHohemRisiko.length === 0 && vvtMitReviewBedarf.length === 0 && vvtOhneLoeschbezug.length === 0 && vvtMitFehlenderLia.length === 0 ? (
                 <p className="text-muted-foreground">Aktuell keine auffälligen VVT-Lücken.</p>
               ) : (
                 <>
+                  {vvtMitFehlenderLia.length > 0 && <p className="text-amber-600 dark:text-amber-400 font-medium">Interessenabwägung (Art. 6 Abs. 1 lit. f) fehlt: {vvtMitFehlenderLia.length}</p>}
                   {vvtMitFehlenderDsfa.length > 0 && <p className="text-red-400">DSFA erforderlich, aber nicht verknüpft: {vvtMitFehlenderDsfa.length}</p>}
                   {vvtMitHohemRisiko.length > 0 && <p className="text-red-400">VVT mit hoher Risikostufe: {vvtMitHohemRisiko.length}</p>}
                   {vvtMitReviewBedarf.length > 0 && <p className="text-yellow-400">VVT mit dokumentiertem Reviewbedarf: {vvtMitReviewBedarf.length}</p>}
@@ -2281,10 +2800,23 @@ function VvtPage() {
               <CardDescription>Konkrete Verarbeitungstätigkeiten mit priorisiertem Prüfbedarf</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
-              {vvtMitFehlenderDsfa.length === 0 && vvtMitDrittlandtransfer.length === 0 && vvtMitHohemRisiko.length === 0 && vvtMitReviewBedarf.length === 0 && vvtOhneLoeschbezug.length === 0 ? (
+              {vvtMitFehlenderDsfa.length === 0 && vvtMitDrittlandtransfer.length === 0 && vvtMitHohemRisiko.length === 0 && vvtMitReviewBedarf.length === 0 && vvtOhneLoeschbezug.length === 0 && vvtMitFehlenderLia.length === 0 ? (
                 <p className="text-muted-foreground">Aktuell keine priorisierten VVT-Fälle.</p>
               ) : (
                 <>
+                  {vvtMitFehlenderLia.slice(0, 3).map((item: any) => (
+                    <div key={`missing-lia-${item.id}`} className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+                      <p className="font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                        <Scale className="h-4 w-4 shrink-0" />
+                        LIA / Interessenabwägung fehlt: {item.bezeichnung}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Empfehlung: Revisionssichere 3-Stufen-Prüfung (EuGH & EU-GRCh) im VVT durchführen und dokumentieren.</p>
+                      <div className="mt-2 flex gap-2">
+                        <Button type="button" size="sm" variant="outline" onClick={() => setQuickFilter("missing-lia")}>Nur diese Fälle</Button>
+                        <Button type="button" size="sm" variant="secondary" onClick={() => setModal(item)}>Jetzt prüfen</Button>
+                      </div>
+                    </div>
+                  ))}
                   {vvtMitHohemRisiko.slice(0, 3).map((item: any) => (
                     <div key={`high-risk-${item.id}`} className="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
                       <p className="font-medium text-red-700 dark:text-red-400">Hohes VVT-Risiko: {item.bezeichnung}</p>
@@ -2328,6 +2860,9 @@ function VvtPage() {
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Button type="button" size="sm" variant={quickFilter === "all" ? "default" : "outline"} onClick={() => setQuickFilter("all")}>Alle</Button>
+              <Button type="button" size="sm" variant={quickFilter === "missing-lia" ? "default" : "outline"} onClick={() => setQuickFilter("missing-lia")}>
+                LIA fehlt {vvtMitFehlenderLia.length > 0 ? `(${vvtMitFehlenderLia.length})` : ""}
+              </Button>
               <Button type="button" size="sm" variant={quickFilter === "missing-dsfa" ? "default" : "outline"} onClick={() => setQuickFilter("missing-dsfa")}>DSFA fehlt</Button>
               <Button type="button" size="sm" variant={quickFilter === "high-risk" ? "default" : "outline"} onClick={() => setQuickFilter("high-risk")}>Hohes Risiko</Button>
               <Button type="button" size="sm" variant={quickFilter === "review-needed" ? "default" : "outline"} onClick={() => setQuickFilter("review-needed")}>Reviewbedarf</Button>
@@ -2364,6 +2899,17 @@ function VvtPage() {
                     </div>
                     <div className="flex w-full items-center justify-between gap-2 shrink-0 sm:w-auto sm:justify-end">
                       <div className="flex items-center gap-2 flex-wrap justify-end">
+                        {isArt61f(item) && (
+                          isLiaComplete(item.interessenabwaegungJson) ? (
+                            <Badge variant="outline" className="text-xs border-emerald-500/40 text-emerald-600 bg-emerald-500/5">
+                              ⚖️ {t("liaBadgeTested")}
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-xs border-amber-500/40 text-amber-600 bg-amber-500/5">
+                              ⚠️ {t("liaBadgePending")}
+                            </Badge>
+                          )
+                        )}
                         {item.drittlandtransfer && <Badge variant="outline" className="text-xs">Drittland</Badge>}
                         {item.dsfa && linkedDsfa.length > 0 && <Badge variant="outline" className="text-xs border-emerald-500/40 text-emerald-600">DSFA verknüpft</Badge>}
                         {hasRequiredButMissingDsfa && <Badge variant="outline" className="text-xs border-red-500/40 text-red-600">DSFA fehlt</Badge>}
@@ -4010,19 +4556,6 @@ const dsrArten: Record<string, string> = {
   einschraenkung: "Einschränkung (Art. 18)", portabilitaet: "Datenübertragbarkeit (Art. 20)", widerspruch: "Widerspruch (Art. 21)"
 };
 
-const getDsrArtLabel = (key: string, lang: string): string => {
-  const en: Record<string, string> = {
-    auskunft: "Access (Art. 15)",
-    berichtigung: "Rectification (Art. 16)",
-    loeschung: "Erasure (Art. 17)",
-    einschraenkung: "Restriction (Art. 18)",
-    portabilitaet: "Data Portability (Art. 20)",
-    widerspruch: "Objection (Art. 21)"
-  };
-  if (lang === "en") return en[key] || dsrArten[key] || key;
-  return dsrArten[key] || key;
-};
-
 function DsrForm({ initial, onSave, onCancel }: any) {
   const { t, lang } = useI18n();
   const [form, setForm] = useState({ art: "auskunft", antragsteller: "", eingangsdatum: new Date().toISOString().split("T")[0], fristDatum: "", beschreibung: "", status: "offen", notizen: "", ...initial });
@@ -4062,7 +4595,7 @@ function DsrForm({ initial, onSave, onCancel }: any) {
 }
 
 function DsrPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [location, setLocation] = useLocation();
   const { activeMandantId } = useMandant();
   const qc = useQueryClient();

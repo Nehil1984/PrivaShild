@@ -141,6 +141,7 @@ sqlite.exec(`
     status TEXT DEFAULT 'aktiv',
     dsfa INTEGER DEFAULT 0,
     verknuepfte_tom_ids TEXT DEFAULT '[]',
+    interessenabwaegung_json TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP
   );
@@ -444,5 +445,6 @@ safeAlter("ALTER TABLE vvt ADD COLUMN verknuepfte_tom_ids TEXT DEFAULT '[]';");
 safeAlter("ALTER TABLE mandanten ADD COLUMN logo TEXT;");
 safeAlter("ALTER TABLE mandanten ADD COLUMN export_design_style TEXT DEFAULT 'executive';");
 safeAlter("ALTER TABLE mandanten ADD COLUMN zentrale_id TEXT UNIQUE;");
+safeAlter("ALTER TABLE vvt ADD COLUMN interessenabwaegung_json TEXT;");
 
 

@@ -12,6 +12,7 @@ export const allVvtTemplates: Record<string, {
   betroffenePersonen: string;
   empfaenger: string;
   tomHinweis: string;
+  interessenabwaegungJson?: string;
 }> = {
   "abgleich_embargolisten": {
     "bezeichnung": "Abgleich Embargolisten",

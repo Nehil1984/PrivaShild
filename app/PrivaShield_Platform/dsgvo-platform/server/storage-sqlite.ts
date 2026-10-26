@@ -297,6 +297,7 @@ export class DatabaseStorage implements IStorage {
             status: item.status || "entwurf",
             dsfa: !!item.dsfa,
             verknuepfteTomIds: item.verknuepfteTomIds || "[]",
+            interessenabwaegungJson: item.interessenabwaegungJson ? (typeof item.interessenabwaegungJson === "string" ? item.interessenabwaegungJson : JSON.stringify(item.interessenabwaegungJson)) : null,
             updatedAt: now,
           }).where(eq(vvt.id, match.id)).run();
           updated.vvt++;
@@ -324,6 +325,7 @@ export class DatabaseStorage implements IStorage {
         status: item.status || "entwurf",
         dsfa: !!item.dsfa,
         verknuepfteTomIds: item.verknuepfteTomIds || "[]",
+        interessenabwaegungJson: item.interessenabwaegungJson ? (typeof item.interessenabwaegungJson === "string" ? item.interessenabwaegungJson : JSON.stringify(item.interessenabwaegungJson)) : null,
         createdAt: now,
         updatedAt: now,
       }).run();

@@ -173,6 +173,7 @@ export const vvt = sqliteTable("vvt", {
   status: text("status").default("aktiv"), // aktiv | entwurf | archiviert
   dsfa: integer("dsfa", { mode: "boolean" }).default(false),
   verknuepfteTomIds: text("verknuepfte_tom_ids").default("[]"),
+  interessenabwaegungJson: text("interessenabwaegung_json"),
   createdAt: text("created_at").default(new Date().toISOString()),
   updatedAt: text("updated_at").default(new Date().toISOString()),
 });
@@ -182,6 +183,34 @@ export const insertVvtSchema = createInsertSchema(vvt).omit({ id: true, createdA
 export const requestVvtSchema = insertVvtSchema.omit({ mandantId: true });
 export type InsertVvt = z.infer<typeof insertVvtSchema>;
 export type Vvt = typeof vvt.$inferSelect;
+
+export interface Interessenabwaegung {
+  // Stufe 1: Berechtigtes Interesse (Zweck-Test)
+  stufe1_interessePartei?: "verantwortlicher" | "dritter" | "oeffentlichkeit";
+  stufe1_dritterName?: string;
+  stufe1_kategorien?: string[]; // wirtschaftlich, it_sicherheit, eigentumsschutz, rechtsansprueche, etc.
+  stufe1_beschreibung?: string;
+  stufe1_rechtmaessig?: boolean;
+
+  // Stufe 2: Erforderlichkeit (Erforderlichkeits-Test)
+  stufe2_geeignet?: boolean;
+  stufe2_mildereMittelGeprueft?: boolean;
+  stufe2_begruendung?: string;
+
+  // Stufe 3: Europarechtsautonome Grundrechtsabwägung nach EU-GRCh (Abwägungs-Test)
+  stufe3_grundrechteVerantwortlicher?: string[]; // art16_unternehmerisch, art17_eigentum, art15_beruf, art11_meinung
+  stufe3_grundrechteBetroffene?: string[]; // art8_datenschutz, art7_privatleben, art24_kinderschutz
+  stufe3_wesensgehaltGewahrt?: boolean; // Art. 52 Abs. 1 GRCh
+  stufe3_vernuenftigeErwartung?: "erwartbar" | "teilweise_erwartbar" | "unerwartet";
+  stufe3_machtungleichgewicht?: boolean;
+  stufe3_schutzmassnahmen?: string[]; // tom_verknuepft, opt_out_art21, vorabinfo_art13, pseudonymisierung, verschluesselung
+  stufe3_ergebnis?: "zulaessig" | "bedingt_zulaessig" | "unzulaessig";
+  stufe3_abwaegungsurteil?: string;
+
+  // Metadaten
+  geprueftAm?: string;
+  geprueftVon?: string;
+}
 
 // ─── AVV ─────────────────────────────────────────────────────────────────────
 export const avv = sqliteTable("avv", {

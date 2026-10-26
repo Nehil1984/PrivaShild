@@ -658,6 +658,10 @@ export class LowdbStorage implements IStorage {
     const db = await getDb();
     return db.data.mandanten.find((m) => m.id === id);
   }
+  async getMandantByZentraleId(zentraleId: string): Promise<Mandant | undefined> {
+    const db = await getDb();
+    return db.data.mandanten.find((m) => m.zentraleId === zentraleId);
+  }
   async createMandant(data: InsertMandant): Promise<Mandant> {
     const db = await getDb();
     const item: Mandant = { id: nextId(db, "mandanten"), ...data as any, createdAt: new Date().toISOString() };
@@ -976,6 +980,7 @@ export class LowdbStorage implements IStorage {
             status: item.status || "entwurf",
             dsfa: !!item.dsfa,
             verknuepfteTomIds: item.verknuepfteTomIds || "[]",
+            interessenabwaegungJson: item.interessenabwaegungJson ? (typeof item.interessenabwaegungJson === "string" ? item.interessenabwaegungJson : JSON.stringify(item.interessenabwaegungJson)) : null,
             updatedAt: new Date().toISOString(),
           };
           updated.vvt++;
@@ -1008,6 +1013,7 @@ export class LowdbStorage implements IStorage {
         status: item.status || "entwurf",
         dsfa: !!item.dsfa,
         verknuepfteTomIds: item.verknuepfteTomIds || "[]",
+        interessenabwaegungJson: item.interessenabwaegungJson ? (typeof item.interessenabwaegungJson === "string" ? item.interessenabwaegungJson : JSON.stringify(item.interessenabwaegungJson)) : null,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       });

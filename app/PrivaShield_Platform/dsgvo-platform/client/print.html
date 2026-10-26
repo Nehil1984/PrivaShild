@@ -718,6 +718,28 @@ function buildVvtTable(mod, rows) {
         <td class="record-value">${statusField(String(label).toLowerCase(), value)}</td>
       </tr>`).join("");
 
+    let liaHtml = "";
+    if (row.interessenabwaegungJson) {
+      try {
+        const lia = typeof row.interessenabwaegungJson === "string" ? JSON.parse(row.interessenabwaegungJson) : row.interessenabwaegungJson;
+        if (lia && (lia.stufe1 || lia.stufe3)) {
+          const s1 = lia.stufe1 || {};
+          const s2 = lia.stufe2 || {};
+          const s3 = lia.stufe3 || {};
+          liaHtml = `
+            <tr><td class="record-label" style="font-weight:700; color:#0f766e; background:#f0fdfa;" colspan="2">⚖️ Revisionssichere 3-Stufen-Interessenabwägung (Art. 6 Abs. 1 lit. f DSGVO & EU-GRCh)</td></tr>
+            <tr><td class="record-label">Stufe 1: Berechtigtes Interesse</td><td class="record-value"><strong>[${fmt(s1.interessentraeger || "Verantwortlicher")}]</strong> ${fmt(s1.kategorie || "")} — ${fmt(s1.beschreibung || "")} ${s1.rechtmaessig ? '<em>(Rechtmäßigkeit bestätigt)</em>' : ''}</td></tr>
+            <tr><td class="record-label">Stufe 2: Erforderlichkeit (Mildestes Mittel)</td><td class="record-value"><strong>Geeignet:</strong> ${s2.geeignet ? 'Ja' : 'Nein'}, <strong>Mildere Mittel geprüft:</strong> ${s2.milderesMittelGeprueft ? 'Ja' : 'Nein'}<br/><span style="color:#475569;">Begründung: ${fmt(s2.milderesMittelBegruendung || "Keine")}</span></td></tr>
+            <tr><td class="record-label">Stufe 3: Grundrechte Verantwortlicher (GRCh)</td><td class="record-value">${(s3.grundrechteVerantwortlicher || []).map(r => `<span class="badge badge-gray" style="margin-right:4px;">${fmt(r)}</span>`).join("")}</td></tr>
+            <tr><td class="record-label">Stufe 3: Grundrechte Betroffene (GRCh)</td><td class="record-value">${(s3.grundrechteBetroffener || []).map(r => `<span class="badge badge-gray" style="margin-right:4px;">${fmt(r)}</span>`).join("")}</td></tr>
+            <tr><td class="record-label">Stufe 3: Wesensgehalt (Art. 52 Abs. 1 GRCh)</td><td class="record-value">${s3.wesensgehaltGewahrt ? '✅ Wesensgehaltsgarantie uneingeschränkt gewahrt' : '❌ Nicht gewahrt'}</td></tr>
+            <tr><td class="record-label">Stufe 3: Vernünftige Erwartung (EG 47)</td><td class="record-value">${fmt(s3.vernuenftigeErwartung || "erwartbar")}</td></tr>
+            <tr><td class="record-label">Stufe 3: Abwägungsurteil & Ergebnis</td><td class="record-value"><strong style="color:${s3.urteil === 'zulaessig' ? '#16a34a' : s3.urteil === 'bedingt_zulaessig' ? '#ca8a04' : '#dc2626'};">${fmt(String(s3.urteil || '').toUpperCase())}</strong> — ${fmt(s3.abwaegungBegruendung || '')}</td></tr>
+          `;
+        }
+      } catch (e) {}
+    }
+
     return `
       <div class="record-entry">
         <div class="table-wrap" style="margin-bottom:${index === rows.length - 1 ? '0' : '16px'};">
@@ -731,6 +753,7 @@ function buildVvtTable(mod, rows) {
               ${contextRows}
               <tr><td class="record-label" style="font-weight:700;">Datenbild & Beteiligte</td><td class="record-value"></td></tr>
               ${detailsRows}
+              ${liaHtml}
             </tbody>
           </table>
         </div>
